@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The matrices $\\rho,\\sigma\\in M_2(\\mathbb{C})$ are positive semidefinite and have trace one. Equatorial means $\\operatorname{Tr}(\\rho Z)=\\operatorname{Tr}(\\sigma Z)=0$, where $Z$ is the Pauli $Z$ matrix. This includes mixed states and states on the equator with $C=0$.",
+      "id": "density-domain",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.IsDensity (ρ : DuttaTusharWigner.QubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrices $\\rho,\\sigma\\in M_2(\\mathbb{C})$ are positive semidefinite and have trace one. Equatorial means $\\operatorname{Tr}(\\rho Z)=\\operatorname{Tr}(\\sigma Z)=0$, where $Z$ is the Pauli $Z$ matrix. This includes mixed states and states on the equator with $C=0$.",
+      "id": "equatorial-hypotheses",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.zExpectation (ρ : DuttaTusharWigner.QubitMatrix) : ℝ := (ρ * DuttaTusharWigner.pauliZ).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathrm{Stab}_n$ consists of the pure stabilizer density matrices. A stabilizer vector spans the common $+1$ eigenspace of an abelian subgroup of order $2^n$ in the $n$-qubit Pauli group. On the left side of the conjecture, the convex hull includes all two-qubit pure stabilizer Wigner functions, including those of entangled stabilizer states.",
+      "id": "pauli-groups",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.pauliMatrix : DuttaTusharWigner.PauliLabel → DuttaTusharWigner.QubitMatrix\n  | .I => 1\n  | .X => DuttaTusharWigner.pauliX\n  | .Y => Complex.I • (DuttaTusharWigner.pauliX * DuttaTusharWigner.pauliZ)\n  | .Z => DuttaTusharWigner.pauliZ\n\nnoncomputable def DuttaTusharWigner.pauliOne : Set DuttaTusharWigner.QubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p,\n    P = c • DuttaTusharWigner.pauliMatrix p}\n\nnoncomputable def DuttaTusharWigner.pauliTwo : Set DuttaTusharWigner.TwoQubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p q,\n    P = c • (DuttaTusharWigner.pauliMatrix p ⊗ₖ DuttaTusharWigner.pauliMatrix q)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q,p\\in\\mathbb{F}_2$, use $A_{q,p}=\\tfrac12(I+(-1)^pX+(-1)^{q+p}Y+(-1)^qZ)$, where $X,Y,Z$ are the Pauli matrices. For $n=1,2$ and $\\alpha=(\\alpha_1,\\ldots,\\alpha_n)$, set $A_\\alpha=A_{\\alpha_1}\\otimes\\cdots\\otimes A_{\\alpha_n}$ and $W_\\tau(\\alpha)=2^{-n}\\operatorname{Tr}(\\tau A_\\alpha)$. The Wigner distance is",
+      "id": "wootters-product-frame",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.phasePoint (a : DuttaTusharWigner.PhasePoint) : DuttaTusharWigner.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • DuttaTusharWigner.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • DuttaTusharWigner.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • DuttaTusharWigner.pauliMatrix .Z)\n\nnoncomputable def DuttaTusharWigner.phasePointTwo (a : DuttaTusharWigner.PhasePoint × DuttaTusharWigner.PhasePoint) : DuttaTusharWigner.TwoQubitMatrix :=\n  DuttaTusharWigner.phasePoint a.1 ⊗ₖ DuttaTusharWigner.phasePoint a.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q,p\\in\\mathbb{F}_2$, use $A_{q,p}=\\tfrac12(I+(-1)^pX+(-1)^{q+p}Y+(-1)^qZ)$, where $X,Y,Z$ are the Pauli matrices. For $n=1,2$ and $\\alpha=(\\alpha_1,\\ldots,\\alpha_n)$, set $A_\\alpha=A_{\\alpha_1}\\otimes\\cdots\\otimes A_{\\alpha_n}$ and $W_\\tau(\\alpha)=2^{-n}\\operatorname{Tr}(\\tau A_\\alpha)$. The Wigner distance is",
+      "id": "wigner-normalization",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.wigner {ι α : Type*} [Fintype ι]\n    (A : α → Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ) : α → ℝ :=\n  fun a => (ρ * A a).trace.re / Fintype.card ι",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathrm{Stab}_n$ consists of the pure stabilizer density matrices. A stabilizer vector spans the common $+1$ eigenspace of an abelian subgroup of order $2^n$ in the $n$-qubit Pauli group. On the left side of the conjecture, the convex hull includes all two-qubit pure stabilizer Wigner functions, including those of entangled stabilizer states.",
+      "id": "pure-stabilizer-eigenrays",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.stabilizers {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (P : Set (Matrix ι ι ℂ)) : Set (Matrix ι ι ℂ) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup ι ℂ)) (ψ : ι → ℂ),\n    (∀ g : S, (g.val.val : Matrix ι ι ℂ) ∈ P) ∧\n    Nat.card S = Fintype.card ι ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n    (∀ v : ι → ℂ, (∀ g : S, (g.val.val : Matrix ι ι ℂ) *ᵥ v = v) ↔\n      ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(\\tau)=\\min_{w\\in\\operatorname{conv}\\{W_\\omega:\\ \\omega\\in\\mathrm{Stab}_n\\}}\\|W_\\tau-w\\|_1,\\qquad\n\\|u\\|_1=\\sum_\\alpha |u(\\alpha)|.",
+      "id": "attained-l1-distance",
+      "lean_fragment": "noncomputable def DuttaTusharWigner.wignerDistance {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α]\n    (A : α → Matrix ι ι ℂ) (P : Set (Matrix ι ι ℂ)) (ρ : Matrix ι ι ℂ) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (DuttaTusharWigner.wigner A ρ))\n    (WithLp.toLp 1 '' convexHull ℝ (DuttaTusharWigner.wigner A '' DuttaTusharWigner.stabilizers P))\n\nnoncomputable def DuttaTusharWigner.COne (ρ : DuttaTusharWigner.QubitMatrix) : ℝ := DuttaTusharWigner.wignerDistance DuttaTusharWigner.phasePoint DuttaTusharWigner.pauliOne ρ\n\nnoncomputable def DuttaTusharWigner.CTwo (ρ : DuttaTusharWigner.TwoQubitMatrix) : ℝ := DuttaTusharWigner.wignerDistance DuttaTusharWigner.phasePointTwo DuttaTusharWigner.pauliTwo ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of equatorial single-qubit density matrices $\\rho$ and $\\sigma$ in the fixed Wootters product frame, does the Wigner distance satisfy\n$$\nC(\\rho\\otimes\\sigma)=C(\\rho)+C(\\sigma)+C(\\rho)C(\\sigma)?\n$$",
+      "id": "full-equatorial-equality",
+      "lean_fragment": "/-- Dutta and Tushar, arXiv:2603.20792v3, Conjecture 5.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ σ : DuttaTusharWigner.QubitMatrix,\n    DuttaTusharWigner.IsDensity ρ → DuttaTusharWigner.IsDensity σ → DuttaTusharWigner.zExpectation ρ = 0 → DuttaTusharWigner.zExpectation σ = 0 →\n      DuttaTusharWigner.CTwo (ρ ⊗ₖ σ) = DuttaTusharWigner.COne ρ + DuttaTusharWigner.COne σ + DuttaTusharWigner.COne ρ * DuttaTusharWigner.COne σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a35a37d1d1916c6515abb4219de16e3d1d85eada",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the full two-factor equality of Wigner distances and uses the joint stabilizer polytope that includes entangled stabilizer states.",
+      "credit": "Soumyojyoti Dutta and Tushar posed Conjecture 5.6 and proved the product upper bound in Proposition 4.6. The fixed TrureTuring theorem resultEquatorial establishes the matching lower bound and the equality for all equatorial density pairs.",
+      "motivation": "The general product upper bound in Proposition 4.6 can be strict for qubits. Conjecture 5.6 asks whether it is attained throughout the equatorial disk for both factors.",
+      "statement": "For every pair of equatorial single-qubit density matrices $\\rho$ and $\\sigma$ in the fixed Wootters product frame, does the Wigner distance satisfy\n$$\nC(\\rho\\otimes\\sigma)=C(\\rho)+C(\\sigma)+C(\\rho)C(\\sigma)?\n$$",
+      "title": "Equatorial multiplicativity of the qubit Wigner distance (Dutta–Tushar, Conjecture 5.6)"
+    },
+    "zh": {
+      "contribution": "该目标固定两因子 Wigner 距离的完整等式，并在双量子比特侧使用包含纠缠稳定子态的完整凸包。",
+      "credit": "Soumyojyoti Dutta 与 Tushar 提出猜想 5.6，并在命题 4.6 证明乘积上界。固定 TrureTuring 声明 resultEquatorial 对任意一对赤道密度矩阵给出匹配下界及完整等式。",
+      "motivation": "命题 4.6 的乘积上界在部分量子比特态对上是严格的。猜想 5.6 询问两个因子都在布洛赫球赤道平面时是否总能取等。",
+      "statement": "在固定的 Wootters 乘积相空间框架中，任意两个位于布洛赫球赤道平面上的单量子比特密度矩阵 $\\rho$ 和 $\\sigma$ 是否满足\n$$\nC(\\rho\\otimes\\sigma)=C(\\rho)+C(\\sigma)+C(\\rho)C(\\sigma)?\n$$",
+      "title": "量子比特 Wigner 距离的赤道乘法性（Dutta–Tushar 猜想 5.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-084317-81A3-DuttaTusharEquatorialWignerMultiplicativity",
+  "review_scope": {
+    "boundary_cases": "Pure and mixed equatorial states, equal factors and either factor with C = 0 are included. Equal diagonal entries are the equatorial condition even for rank-two matrices.",
+    "correspondence": {
+      "conclusion": "C of the Kronecker product is the sum of the two local C values and their product.",
+      "correspondence": "The finite index sets have the paper's dimensions and signs. The Pauli subgroup condition gives its pure projectors and the convex hull uses both separable and entangled two-qubit stabilizers. Compactness gives the displayed minimum from the Lean infimum.",
+      "definitions": "Sections 2.1 and 2.3 give the Pauli stabilizers, Wootters phase-point matrices and dimension-normalized Wigner function. Section 3.1 and Definition 3.1 give the full stabilizer Wigner hull and its ℓ₁ distance.",
+      "hypotheses": "There are two independently chosen positive semidefinite trace-one complex 2 × 2 matrices, with the Pauli-Z expectation of each equal to zero.",
+      "reviewer": "site-review-WrD5I0Jrlhtpj6CrAQAne1kinCYj3vqlkZpNfg3HYfA",
+      "scope": "The formal statement is the full positive two-factor equality of Conjecture 5.6 in the fixed Wootters frame. Proposition 4.6 supplies the upper inequality, and Remark 5.3 and §8.4(iv) identify the lower inequality as open in the paper.",
+      "source_statement": "Soumyojyoti Dutta and Tushar, arXiv:2603.20792v3, §5.4, p. 8, Conjecture 5.6. The printed condition sets both Pauli-Z expectations to zero and the printed conclusion is the additive-plus-product equation for C."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib. The proof adapter uses the fixed WignerDistanceMinimum definitions and QubitWignerDistanceTensorRules.resultEquatorial, with identical Pauli matrices and explicitly equal Pauli sets.",
+    "domains": "The variables are complex 2 × 2 density matrices, their Kronecker product is 4 × 4, and Wigner coordinates are real on four or sixteen phase points.",
+    "nonvacuity": "The state I₂/2 is equatorial and free. The state with Bloch vector (1/√2,1/√2,0) is equatorial and has one negative Wigner coordinate, so its local distance from the free hull is positive.",
+    "preparer": "site-publication-a35a37d1d1916c6515abb4219de16e3d1d85eada",
+    "reviewer": "site-review-WrD5I0Jrlhtpj6CrAQAne1kinCYj3vqlkZpNfg3HYfA",
+    "source_sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c",
+    "target_digest": "23558ad36c09fa464dd2d4ea73ba7ef9711ac0273100dab479e3f2dc193710e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Soumyojyoti Dutta",
+      "Tushar"
+    ],
+    "locator": "arXiv:2603.20792v3, §5.4, printed p. 8, Conjecture 5.6. The Pauli stabilizers and Wootters product frame are specified in §§2.1 and 2.3, p. 3, with the free polytope and distance in §3.1 and Definition 3.1.",
+    "path": "README.md",
+    "prior_credit": "Dutta and Tushar posed Conjecture 5.6 and proved the upper bound for product states in Proposition 4.6, Eq. (14). TrureTuring's resultEquatorial proves the full equality under the two separate equatorial conditions.",
+    "revision": "a35a37d1d1916c6515abb4219de16e3d1d85eada",
+    "sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c"
+  },
+  "source_digest": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c",
+  "sources": {
+    "README.md": {
+      "sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker ComplexOrder\n\nabbrev DuttaTusharWigner.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\nabbrev DuttaTusharWigner.TwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\nabbrev DuttaTusharWigner.PhasePoint := Fin 2 × Fin 2\n\ninductive DuttaTusharWigner.PauliLabel\n  | I | X | Y | Z\n\nnoncomputable def DuttaTusharWigner.pauliX : DuttaTusharWigner.QubitMatrix := !![0, 1; 1, 0]\nnoncomputable def DuttaTusharWigner.pauliZ : DuttaTusharWigner.QubitMatrix := !![1, 0; 0, -1]\n\nnoncomputable def DuttaTusharWigner.pauliMatrix : DuttaTusharWigner.PauliLabel → DuttaTusharWigner.QubitMatrix\n  | .I => 1\n  | .X => DuttaTusharWigner.pauliX\n  | .Y => Complex.I • (DuttaTusharWigner.pauliX * DuttaTusharWigner.pauliZ)\n  | .Z => DuttaTusharWigner.pauliZ\n\nnoncomputable def DuttaTusharWigner.pauliOne : Set DuttaTusharWigner.QubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p,\n    P = c • DuttaTusharWigner.pauliMatrix p}\n\nnoncomputable def DuttaTusharWigner.pauliTwo : Set DuttaTusharWigner.TwoQubitMatrix :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p q,\n    P = c • (DuttaTusharWigner.pauliMatrix p ⊗ₖ DuttaTusharWigner.pauliMatrix q)}\n\nnoncomputable def DuttaTusharWigner.IsDensity (ρ : DuttaTusharWigner.QubitMatrix) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\nnoncomputable def DuttaTusharWigner.zExpectation (ρ : DuttaTusharWigner.QubitMatrix) : ℝ := (ρ * DuttaTusharWigner.pauliZ).trace.re\n\n/-- The Wootters phase-point operator at `(q, p)`. -/\nnoncomputable def DuttaTusharWigner.phasePoint (a : DuttaTusharWigner.PhasePoint) : DuttaTusharWigner.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • DuttaTusharWigner.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • DuttaTusharWigner.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • DuttaTusharWigner.pauliMatrix .Z)\n\nnoncomputable def DuttaTusharWigner.phasePointTwo (a : DuttaTusharWigner.PhasePoint × DuttaTusharWigner.PhasePoint) : DuttaTusharWigner.TwoQubitMatrix :=\n  DuttaTusharWigner.phasePoint a.1 ⊗ₖ DuttaTusharWigner.phasePoint a.2\n\nnoncomputable def DuttaTusharWigner.wigner {ι α : Type*} [Fintype ι]\n    (A : α → Matrix ι ι ℂ) (ρ : Matrix ι ι ℂ) : α → ℝ :=\n  fun a => (ρ * A a).trace.re / Fintype.card ι\n\n/-- Pure stabilizer projectors from the common +1 eigenray of a Pauli subgroup. -/\nnoncomputable def DuttaTusharWigner.stabilizers {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (P : Set (Matrix ι ι ℂ)) : Set (Matrix ι ι ℂ) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup ι ℂ)) (ψ : ι → ℂ),\n    (∀ g : S, (g.val.val : Matrix ι ι ℂ) ∈ P) ∧\n    Nat.card S = Fintype.card ι ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ i, ‖ψ i‖ ^ 2) = 1 ∧\n    (∀ v : ι → ℂ, (∀ g : S, (g.val.val : Matrix ι ι ℂ) *ᵥ v = v) ↔\n      ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}\n\nnoncomputable def DuttaTusharWigner.wignerDistance {ι α : Type*} [Fintype ι] [DecidableEq ι] [Fintype α]\n    (A : α → Matrix ι ι ℂ) (P : Set (Matrix ι ι ℂ)) (ρ : Matrix ι ι ℂ) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (DuttaTusharWigner.wigner A ρ))\n    (WithLp.toLp 1 '' convexHull ℝ (DuttaTusharWigner.wigner A '' DuttaTusharWigner.stabilizers P))\n\nnoncomputable def DuttaTusharWigner.COne (ρ : DuttaTusharWigner.QubitMatrix) : ℝ := DuttaTusharWigner.wignerDistance DuttaTusharWigner.phasePoint DuttaTusharWigner.pauliOne ρ\n\nnoncomputable def DuttaTusharWigner.CTwo (ρ : DuttaTusharWigner.TwoQubitMatrix) : ℝ := DuttaTusharWigner.wignerDistance DuttaTusharWigner.phasePointTwo DuttaTusharWigner.pauliTwo ρ\n\n/-- Dutta and Tushar, arXiv:2603.20792v3, Conjecture 5.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ρ σ : DuttaTusharWigner.QubitMatrix,\n    DuttaTusharWigner.IsDensity ρ → DuttaTusharWigner.IsDensity σ → DuttaTusharWigner.zExpectation ρ = 0 → DuttaTusharWigner.zExpectation σ = 0 →\n      DuttaTusharWigner.CTwo (ρ ⊗ₖ σ) = DuttaTusharWigner.COne ρ + DuttaTusharWigner.COne σ + DuttaTusharWigner.COne ρ * DuttaTusharWigner.COne σ\n",
+    "state": "preparing",
+    "target_digest": "23558ad36c09fa464dd2d4ea73ba7ef9711ac0273100dab479e3f2dc193710e3"
+  },
+  "target_id": "proposition"
+}
