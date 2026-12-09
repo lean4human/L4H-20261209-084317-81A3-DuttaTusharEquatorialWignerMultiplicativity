@@ -24,6 +24,30 @@
           "value": "该等式给出任意赤道态对的张量积的精确 Wigner 距离。即使允许用纠缠稳定子态参与双量子比特逼近，仍可仅由两个因子的距离算出结果。"
         }
       },
+      "review": {
+        "boundary_cases": "Pure and mixed equatorial states, equal factors and either factor with C = 0 are included. Equal diagonal entries are the equatorial condition even for rank-two matrices.",
+        "correspondence": {
+          "conclusion": "C of the Kronecker product is the sum of the two local C values and their product.",
+          "correspondence": "The finite index sets have the paper's dimensions and signs. The Pauli subgroup condition gives its pure projectors and the convex hull uses both separable and entangled two-qubit stabilizers. Compactness gives the displayed minimum from the Lean infimum.",
+          "definitions": "Sections 2.1 and 2.3 give the Pauli stabilizers, Wootters phase-point matrices and dimension-normalized Wigner function. Section 3.1 and Definition 3.1 give the full stabilizer Wigner hull and its ℓ₁ distance.",
+          "hypotheses": "There are two independently chosen positive semidefinite trace-one complex 2 × 2 matrices, with the Pauli-Z expectation of each equal to zero.",
+          "reviewer": "site-review-WrD5I0Jrlhtpj6CrAQAne1kinCYj3vqlkZpNfg3HYfA",
+          "scope": "The formal statement is the full positive two-factor equality of Conjecture 5.6 in the fixed Wootters frame. Proposition 4.6 supplies the upper inequality, and Remark 5.3 and §8.4(iv) identify the lower inequality as open in the paper.",
+          "source_statement": "Soumyojyoti Dutta and Tushar, arXiv:2603.20792v3, §5.4, p. 8, Conjecture 5.6. The printed condition sets both Pauli-Z expectations to zero and the printed conclusion is the additive-plus-product equation for C."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib. The proof adapter uses the fixed WignerDistanceMinimum definitions and QubitWignerDistanceTensorRules.resultEquatorial, with identical Pauli matrices and explicitly equal Pauli sets.",
+        "domains": "The variables are complex 2 × 2 density matrices, their Kronecker product is 4 × 4, and Wigner coordinates are real on four or sixteen phase points.",
+        "evidence": {
+          "audit_sha256": "e1eae162b139d47a01717d8a7a036494c924d2e371452f9d2f8815b30f0495a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db265877d08b916a7d152f1eaec51c9f10f55b4cec018b4717abb49684e07eb0"
+        },
+        "nonvacuity": "The state I₂/2 is equatorial and free. The state with Bloch vector (1/√2,1/√2,0) is equatorial and has one negative Wigner coordinate, so its local distance from the free hull is positive.",
+        "preparer": "site-publication-a35a37d1d1916c6515abb4219de16e3d1d85eada",
+        "reviewer": "site-review-WrD5I0Jrlhtpj6CrAQAne1kinCYj3vqlkZpNfg3HYfA",
+        "source_sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c",
+        "target_digest": "23558ad36c09fa464dd2d4ea73ba7ef9711ac0273100dab479e3f2dc193710e3"
+      },
       "source": {
         "authors": [
           "Soumyojyoti Dutta",
@@ -35,7 +59,7 @@
         "revision": "a35a37d1d1916c6515abb4219de16e3d1d85eada",
         "sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23558ad36c09fa464dd2d4ea73ba7ef9711ac0273100dab479e3f2dc193710e3"
     }
   }
