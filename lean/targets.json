@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-084317-81A3-DuttaTusharEquatorialWignerMultiplicativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of equatorial single-qubit density matrices $\\rho$ and $\\sigma$ in the fixed Wootters product frame, does the Wigner distance satisfy\n$$\nC(\\rho\\otimes\\sigma)=C(\\rho)+C(\\sigma)+C(\\rho)C(\\sigma)?\n$$",
+          "title": "Equatorial multiplicativity of the qubit Wigner distance (Dutta–Tushar, Conjecture 5.6)",
+          "value": "The identity determines the two-qubit Wigner distance from the distances of the factors for every equatorial pair, even when the two-qubit approximation is allowed to use entangled stabilizer states."
+        },
+        "zh": {
+          "statement": "在固定的 Wootters 乘积相空间框架中，任意两个位于布洛赫球赤道平面上的单量子比特密度矩阵 $\\rho$ 和 $\\sigma$ 是否满足\n$$\nC(\\rho\\otimes\\sigma)=C(\\rho)+C(\\sigma)+C(\\rho)C(\\sigma)?\n$$",
+          "title": "量子比特 Wigner 距离的赤道乘法性（Dutta–Tushar 猜想 5.6）",
+          "value": "该等式给出任意赤道态对的张量积的精确 Wigner 距离。即使允许用纠缠稳定子态参与双量子比特逼近，仍可仅由两个因子的距离算出结果。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Soumyojyoti Dutta",
+          "Tushar"
+        ],
+        "locator": "arXiv:2603.20792v3, §5.4, printed p. 8, Conjecture 5.6. The Pauli stabilizers and Wootters product frame are specified in §§2.1 and 2.3, p. 3, with the free polytope and distance in §3.1 and Definition 3.1.",
+        "path": "README.md",
+        "prior_credit": "Dutta and Tushar posed Conjecture 5.6 and proved the upper bound for product states in Proposition 4.6, Eq. (14). TrureTuring's resultEquatorial proves the full equality under the two separate equatorial conditions.",
+        "revision": "a35a37d1d1916c6515abb4219de16e3d1d85eada",
+        "sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c"
+      },
+      "state": "preparing",
+      "target_digest": "23558ad36c09fa464dd2d4ea73ba7ef9711ac0273100dab479e3f2dc193710e3"
+    }
+  }
 }
