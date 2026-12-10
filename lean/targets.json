@@ -32,11 +32,11 @@
         "locator": "arXiv:2603.20792v3, §5.4, printed p. 8, Conjecture 5.6. The Pauli stabilizers and Wootters product frame are specified in §§2.1 and 2.3, p. 3, with the free polytope and distance in §3.1 and Definition 3.1.",
         "path": "README.md",
         "prior_credit": "Dutta and Tushar posed Conjecture 5.6 and proved the upper bound for product states in Proposition 4.6, Eq. (14). TrureTuring's resultEquatorial proves the full equality under the two separate equatorial conditions.",
-        "revision": "a35a37d1d1916c6515abb4219de16e3d1d85eada",
-        "sha256": "72733030a793e5e4e467c806eb1bf095e7e7fd14103853ccc9bacc7759276e2c"
+        "revision": "c456b15bfb97f0d91c1dc2dda5ea3a6f88ea3cac",
+        "sha256": "28043fbbde23c8ce10c3fb3d65f718ddd76691d503a1c12c44c5da17e4981f03"
       },
       "state": "preparing",
-      "target_digest": "23558ad36c09fa464dd2d4ea73ba7ef9711ac0273100dab479e3f2dc193710e3"
+      "target_digest": "d8cb2ab3ae857d30792cf91d52bffdd21d887baf997aa4ca360a7f2038f8c3c6"
     }
   }
 }
