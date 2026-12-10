@@ -22,6 +22,23 @@ C(\tau)=\min_{w\in\operatorname{conv}\{W_\omega:\ \omega\in\mathrm{Stab}_n\}}\|W
 $$
 Here $\mathrm{Stab}_n$ consists of the pure stabilizer density matrices. A stabilizer vector spans the common $+1$ eigenspace of an abelian subgroup of order $2^n$ in the $n$-qubit Pauli group. On the left side of the conjecture, the convex hull includes all two-qubit pure stabilizer Wigner functions, including those of entangled stabilizer states.
 
+## Source attribution
+
+Authors: Soumyojyoti Dutta, Tushar
+
+Location: arXiv:2603.20792v3, §5.4, printed p. 8, Conjecture 5.6. The Pauli stabilizers and Wootters product frame are specified in §§2.1 and 2.3, p. 3, with the free polytope and distance in §3.1 and Definition 3.1.
+
+Dutta and Tushar posed Conjecture 5.6 and proved the upper bound for product states in Proposition 4.6, Eq. (14). TrureTuring's resultEquatorial proves the full equality under the two separate equatorial conditions.
+
+Previous manuscript commit: `a35a37d1d1916c6515abb4219de16e3d1d85eada`
+
+## 中文题面
+
+在固定的 Wootters 乘积相空间框架中，任意两个位于布洛赫球赤道平面上的单量子比特密度矩阵 $\rho$ 和 $\sigma$ 是否满足
+$$
+C(\rho\otimes\sigma)=C(\rho)+C(\sigma)+C(\rho)C(\sigma)?
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

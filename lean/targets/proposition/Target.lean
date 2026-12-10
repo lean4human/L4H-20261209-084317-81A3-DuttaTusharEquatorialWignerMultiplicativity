@@ -52,7 +52,7 @@ noncomputable def DuttaTusharWigner.stabilizers {ι : Type*} [Fintype ι] [Decid
     Nat.card S = Fintype.card ι ∧
     (∀ g h : S, g * h = h * g) ∧
     (∑ i, ‖ψ i‖ ^ 2) = 1 ∧
-    (∀ v : ι → ℂ, (∀ g : S, (g.val.val : Matrix ι ι ℂ) *ᵥ v = v) ↔
+    (∀ v : ι → ℂ, (∀ g : S, Matrix.mulVec (g.val.val : Matrix ι ι ℂ) v = v) ↔
       ∃ c : ℂ, v = c • ψ) ∧
     ρ = Matrix.vecMulVec ψ (star ψ)}
 
