@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positive semidefiniteness permits singular rank one states as well as full rank mixed states.",
+      "clause": "density-pair",
+      "conclusion": "The pair supplies the two one-qubit arguments and their ordered tensor supplies the two-qubit argument.",
+      "definitions": "The density predicate conjoins positive semidefiniteness with complex trace equal to one.",
+      "dependencies": "The matrix and trace definitions are provided by Mathlib. The density predicate is defined within the frozen target.",
+      "hypotheses": "Each input must satisfy the density predicate separately and each also has its own equatorial hypothesis.",
+      "nonvacuity": "The normalized identity and the projector onto the positive Pauli X eigenray are distinct permissible inputs.",
+      "quantifiers": "The target universally binds two independent matrices over the same complex two by two carrier.",
+      "scope_and_credit": "The density state domain is the domain used for the product-state question in Dutta and Tushar’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Density matrices in the interior of the equatorial disk and those on its pure-state circle can satisfy these conditions.",
+      "clause": "equatorial-conditions",
+      "conclusion": "The equatorial assumptions select the precise domain on which Conjecture Five dot Six asks for equality.",
+      "definitions": "The expectation is the real part of the trace of the state times the diagonal Pauli Z matrix. That trace is real for a density matrix.",
+      "dependencies": "Positive semidefiniteness implies Hermiticity. The trace of the product of Hermitian matrices is real by cyclicity.",
+      "hypotheses": "Both equalities are exact zero conditions and apply after the two positive semidefinite trace-one requirements.",
+      "nonvacuity": "The normalized identity has zero Pauli Z expectation because the Pauli Z diagonal entries sum to zero.",
+      "quantifiers": "The Pauli Z expectation is required to vanish separately for the first and second of the arbitrary states.",
+      "scope_and_credit": "The two equalities reproduce the hypotheses of Conjecture Five dot Six on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bit pair with both coordinates zero has positive coefficients for all three Pauli matrices.",
+      "clause": "phase-point-operators",
+      "conclusion": "These four phase-point operators supply the single-qubit phase-space frame used in the distance.",
+      "definitions": "The factors on Pauli X, Y, and Z depend on the parity of p, the sum of q and p, and q respectively, with the identity and overall factor of one half.",
+      "dependencies": "The Pauli Y definition is the imaginary unit times the product of Pauli X and Pauli Z, which gives the standard Pauli Y matrix.",
+      "hypotheses": "The Pauli matrices and the chosen Wootters orientation fix the operator for both inputs and for the tensor construction.",
+      "nonvacuity": "All four bit pairs occur in the finite carrier, including the origin and each translated point.",
+      "quantifiers": "The phase-point operator is defined at each ordered pair of elements of a two-element set.",
+      "scope_and_credit": "The signs, coordinate order, and coefficient one half reproduce equation three of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor is two for a single qubit and four for a two-qubit system. Tensor factors keep their stated order.",
+      "clause": "tensor-wigner-function",
+      "conclusion": "The resulting Wigner functions agree with the ordered product-frame functions in equations three and four.",
+      "definitions": "The two-qubit phase-point operator is the Kronecker product of the two single-qubit operators, and the Wigner trace is divided by the Hilbert-space dimension.",
+      "dependencies": "The phase-point matrices, Mathlib matrix trace, and Kronecker product determine the transform explicitly.",
+      "hypotheses": "The Wigner transform uses Hermitian phase-point operators. Hermiticity of the density matrices ensures that taking the real part retains the paper’s trace value.",
+      "nonvacuity": "The finite carriers supply four local and sixteen joint coordinates, independent of whether an input is pure or mixed.",
+      "quantifiers": "The one-qubit Wigner function ranges over four phase points and the two-qubit function over all sixteen ordered pairs of phase points.",
+      "scope_and_credit": "Dutta and Tushar specify the product construction in Section Two dot Three on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity label and all scalar phases are available. A common positive-one eigenray is checked later in the stabilizer predicate.",
+      "clause": "pauli-group-domains",
+      "conclusion": "These sets give the full one- and two-qubit Pauli matrix groups used to index the stabilizer subgroups.",
+      "definitions": "The allowed scalar phases are one, minus one, the imaginary unit, and its negative. The two-qubit matrices use a tensor of the labelled factors.",
+      "dependencies": "The matrix carriers and standard Pauli matrices are defined in the frozen target. The subgroup operation uses matrix multiplication.",
+      "hypotheses": "The allowed Pauli membership is imposed on every element of a candidate unitary subgroup.",
+      "nonvacuity": "The one-qubit subgroup generated by Pauli X and the two-qubit subgroup generated by its tensor with the identity and by the identity tensored with Pauli X both lie in these sets.",
+      "quantifiers": "The single-qubit set ranges over the four Pauli labels and the two-qubit set ranges over every ordered pair of labels.",
+      "scope_and_credit": "The group construction follows Section Two dot One of Dutta and Tushar’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subgroup orders are two and four. The eigenray characterization excludes a zero-dimensional common fixed space.",
+      "clause": "full-stabilizer-polytope",
+      "conclusion": "Taking their Wigner functions and forming the convex hull includes entangled two-qubit stabilizer states, such as Bell states.",
+      "definitions": "The subgroup has the order of the underlying Hilbert-space dimension and its elements commute. Its common positive-one eigenspace is exactly the ray used to form the projector.",
+      "dependencies": "The target uses unitary matrix subgroups, the explicit matrix-vector action, and the outer product with the conjugate vector.",
+      "hypotheses": "Every subgroup element must lie in the indicated Pauli group and fix the common ray by matrix-vector multiplication.",
+      "nonvacuity": "Pauli X fixes its positive eigenray. The two-qubit subgroup generated by Pauli X on both factors and Pauli Z on both factors fixes the standard Bell ray.",
+      "quantifiers": "The pure stabilizer projectors are collected over every qualifying one- or two-qubit Pauli subgroup and each normalized common eigenvector.",
+      "scope_and_credit": "The stabilizer definition and free polytope come from Sections Two dot One and Three dot One, with entangled vertices explicit in Section Five dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance is zero on a free state and is evaluated in the same way for all mixed and pure equatorial inputs.",
+      "clause": "attained-l1-distance",
+      "conclusion": "On the compact free polytope the distance infimum is attained, so both instances realize the published minimum.",
+      "definitions": "The exponent one in the finite real WithLp space makes the norm the sum of absolute coordinate differences.",
+      "dependencies": "The target uses Mathlib’s finite L1 metric and real convex hull. The fixed WignerDistanceMinimum declarations record attainment for both dimensions.",
+      "hypotheses": "The one- and two-qubit instances use a finite nonempty set of pure stabilizer projectors, yielding a compact nonempty convex hull.",
+      "nonvacuity": "The Pauli X positive eigenstate and its tensor square supply vertices of the respective Wigner polytopes.",
+      "quantifiers": "For each input state the distance infimum ranges over every point of the applicable convex hull of stabilizer Wigner functions.",
+      "scope_and_credit": "The distance is Definition Three dot One on page three of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both a pair of free states and a mixed pair with only one free factor remain within the quantified equality.",
+      "clause": "exact-equality",
+      "conclusion": "The exact equality has the sum of the two one-qubit distances plus their product on the right.",
+      "definitions": "The left side uses the two-qubit Wigner distance of the Kronecker product and the right side uses the one-qubit distance of each factor.",
+      "dependencies": "The frozen proposition uses its own Mathlib definitions. The fixed Trureturing theorem supplies the complete equality via the reviewed candidate.",
+      "hypotheses": "The only state requirements are positive semidefiniteness, trace one, and zero Pauli Z expectation for each factor.",
+      "nonvacuity": "A normalized identity as one factor and a pure positive Pauli X eigenstate as the other furnish a concrete admissible pair.",
+      "quantifiers": "The final proposition quantifies over every ordered pair of complex two by two matrices satisfying both individual density and zero-expectation hypotheses.",
+      "scope_and_credit": "Dutta and Tushar posed Conjecture Five dot Six and proved the upper bound. Trureturing’s fixed resultEquatorial proves the full equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cfbc958d8d32669f3e4cd33087fa31dce1a7f78932126158e7d5ad6fee6b11dc",
+  "repository": "lean4human/L4H-20261209-084317-81A3-DuttaTusharEquatorialWignerMultiplicativity",
+  "reviewer_operation": "site-review-pLZgGJNhsLLzjG5fDo_Jp1SpVnrwv3gSV-wFM6itvoE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source paper explicitly poses the equatorial pair equality in Conjecture Five dot Six. Sections Two and Three supply the common Pauli eigenray definition, Wootters product frame, trace normalization, full free polytope, and L1 minimum. The frozen statement includes the two independent density and zero-expectation conditions and the entire equality with the same two-qubit polytope. The published product upper bound and the concluding lower-bound request explain the source’s division of proof obligations. The separately pinned Trureturing result proves the whole equality.",
+  "source_digest": "28043fbbde23c8ce10c3fb3d65f718ddd76691d503a1c12c44c5da17e4981f03",
+  "target_id": "proposition"
+}

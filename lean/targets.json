@@ -24,6 +24,30 @@
           "value": "该等式给出任意赤道态对的张量积的精确 Wigner 距离。即使允许用纠缠稳定子态参与双量子比特逼近，仍可仅由两个因子的距离算出结果。"
         }
       },
+      "review": {
+        "boundary_cases": "The entire closed equatorial Bloch disk is included, with mixed states, pure states, and states whose Wigner distance is zero.",
+        "correspondence": {
+          "conclusion": "The distance of the tensor product equals the sum of the two individual distances plus their product.",
+          "correspondence": "The two matrix domains, two equatorial conditions, phase-point signs, normalization, distance, and equality agree with the frozen English and Chinese statement and the original paper.",
+          "definitions": "The target uses the Pauli-group stabilizer projectors, the fixed Wootters product frame and the finite L1 distance to the convex hull of their Wigner functions.",
+          "hypotheses": "Both matrices are independently positive semidefinite with trace one, and both have zero expectation against Pauli Z.",
+          "reviewer": "site-review-pLZgGJNhsLLzjG5fDo_Jp1SpVnrwv3gSV-wFM6itvoE",
+          "scope": "The statement covers exactly the equatorial pair conjecture with all two-qubit pure stabilizer projectors available in the approximation.",
+          "source_statement": "Dutta and Tushar’s Conjecture Five dot Six on printed page eight asserts the product equality when each single-qubit Pauli Z expectation is zero."
+        },
+        "dependencies": "The target imports Mathlib and defines the mathematical quantities explicitly. The separately pinned Trureturing result and its bridge are cited as prior proof.",
+        "domains": "The quantified inputs are both complex two by two matrices. Their tensor is a complex four by four matrix indexed by ordered pairs of bit values.",
+        "evidence": {
+          "audit_sha256": "4c67f5e7e35ada37662efb3923b033a12346e77f4ee2965456101f6977886b81",
+          "owner_pull_request": 2,
+          "proposal_sha256": "cfbc958d8d32669f3e4cd33087fa31dce1a7f78932126158e7d5ad6fee6b11dc"
+        },
+        "nonvacuity": "The maximally mixed qubit and the positive Pauli X eigenstate both satisfy the hypotheses. The relevant stabilizer polytopes are nonempty.",
+        "preparer": "site-publication-c456b15bfb97f0d91c1dc2dda5ea3a6f88ea3cac",
+        "reviewer": "site-review-pLZgGJNhsLLzjG5fDo_Jp1SpVnrwv3gSV-wFM6itvoE",
+        "source_sha256": "28043fbbde23c8ce10c3fb3d65f718ddd76691d503a1c12c44c5da17e4981f03",
+        "target_digest": "d8cb2ab3ae857d30792cf91d52bffdd21d887baf997aa4ca360a7f2038f8c3c6"
+      },
       "source": {
         "authors": [
           "Soumyojyoti Dutta",
@@ -35,7 +59,7 @@
         "revision": "c456b15bfb97f0d91c1dc2dda5ea3a6f88ea3cac",
         "sha256": "28043fbbde23c8ce10c3fb3d65f718ddd76691d503a1c12c44c5da17e4981f03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8cb2ab3ae857d30792cf91d52bffdd21d887baf997aa4ca360a7f2038f8c3c6"
     }
   }
